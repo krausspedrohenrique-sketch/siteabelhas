@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mundo das Abelhas Sem Ferrão</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #fffdf6;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #f4a300, #ffcb45);
+      color: white;
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    header h1 {
+      font-size: 2.6rem;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    nav {
+      background: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #ececec;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      padding: 15px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #8a5a00;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #d17d00;
+    }
+
+    .hero {
+      background: white;
+      padding: 35px 20px;
+    }
+
+    .hero-container {
+      max-width: 1150px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .hero-text h2 {
+      font-size: 2rem;
+      color: #a56400;
+      margin-bottom: 15px;
+    }
+
+    .hero-text p {
+      margin-bottom: 15px;
+      font-size: 1.05rem;
+    }
+
+    .hero-text .btn {
+      display: inline-block;
+      background: #f4a300;
+      color: white;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .hero-text .btn:hover {
+      background: #d88d00;
+    }
+
+    .hero-image img {
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    section {
+      max-width: 1150px;
+      margin: auto;
+      padding: 55px 20px;
+    }
+
+    section h2 {
+      color: #a56400;
+      font-size: 2rem;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    section .subtitulo {
+      text-align: center;
+      max-width: 850px;
+      margin: 0 auto 30px;
+      color: #555;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+      margin-top: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 18px;
+    }
+
+    .card h3 {
+      color: #8a5a00;
+      margin-bottom: 10px;
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .box h3 {
+      color: #8a5a00;
+      margin-bottom: 12px;
+    }
+
+    .box ul {
+      padding-left: 20px;
+    }
+
+    .box li {
+      margin-bottom: 10px;
+    }
+
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .galeria img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .faq details {
+      background: white;
+      margin-bottom: 14px;
+      border-radius: 10px;
+      padding: 15px 18px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    .faq summary {
+      cursor: pointer;
+      font-weight: bold;
+      color: #8a5a00;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      background: #5a3a00;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 30px;
+    }
+
+    .destaque {
+      color: #b46d00;
+      font-weight: bold;
+    }
+
+    @media (max-width: 850px) {
+      .hero-container,
+      .two-columns {
+        grid-template-columns: 1fr;
+      }
+
+      header h1 {
+        font-size: 2rem;
+      }
+
+      .hero-text h2,
+      section h2 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mundo das Abelhas Sem Ferrão</h1>
+    <p>Um site completo para aprender o que são as abelhas sem ferrão, como vivem, como trabalham, como capturar enxames de forma correta e como cuidar delas com responsabilidade.</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#sobre">O que são</a></li>
+      <li><a href="#trabalho">Como trabalham</a></li>
+      <li><a href="#especies">Espécies</a></li>
+      <li><a href="#captura">Captura</a></li>
+      <li><a href="#cuidados">Cuidados</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li><a href="#faq">Dúvidas</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero" id="inicio">
+    <div class="hero-container">
+      <div class="hero-text">
+        <h2>Conheça o universo das abelhas sem ferrão</h2>
+        <p>As abelhas sem ferrão são muito importantes para a natureza, principalmente para a <span class="destaque">polinização</span> de flores, frutas e plantas nativas. Elas vivem em colônias organizadas, produzem mel e ajudam muito o meio ambiente.</p>
+        <p>Neste site você vai entender como elas funcionam, como montar caixas, como atrair enxames e quais cuidados tomar para criar de forma segura e responsável.</p>
+        <a class="btn" href="#sobre">Começar a aprender</a>
+      </div>
+      <div class="hero-image">
+        <img src="abelha-sem-ferrao-sp-1068x692.webp" alt="Abelha sem ferrão em voo" />
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <h2>O que são abelhas sem ferrão?</h2>
+    <p class="subtitulo">Também chamadas de meliponíneos, são abelhas nativas que possuem ferrão atrofiado, ou seja, não usam ferrão como as abelhas comuns. Muitas espécies são dóceis e podem ser criadas em caixas apropriadas.</p>
+
+    <div class="cards">
+      <div class="card">
+        <img src="baixados.webp" alt="Abelhas sem ferrão trabalhando no ninho" />
+        <div class="card-content">
+          <h3>Abelhas nativas</h3>
+          <p>São espécies naturais do Brasil e têm grande importância ecológica. Cada região pode ter espécies diferentes adaptadas ao clima e à vegetação local.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="OIP (1).webp" alt="Estrutura interna do ninho de abelhas" />
+        <div class="card-content">
+          <h3>Vida em colônia</h3>
+          <p>Vivem em grupos organizados, com rainha, operárias e machos. Cada indivíduo tem uma função importante para a sobrevivência da colmeia.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="6c1eb5d4-12ff-45c3-b8bf-e183f8ec6ec9.png" alt="Flores de lavanda para alimentação de abelhas" />
+        <div class="card-content">
+          <h3>Importância para as plantas</h3>
+          <p>Ao visitar flores em busca de néctar e pólen, ajudam na reprodução das plantas e aumentam a produção de frutos e sementes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trabalho">
+    <h2>Como elas trabalham na colônia</h2>
+    <p class="subtitulo">A colônia funciona como uma sociedade muito organizada. Cada abelha exerce uma tarefa e isso mantém o enxame forte e saudável.</p>
+
+    <div class="two-columns">
+      <div class="box">
+        <h3>Funções principais</h3>
+        <ul>
+          <li><strong>Rainha:</strong> responsável pela postura de ovos e pela continuidade da colônia.</li>
+          <li><strong>Operárias:</strong> limpam o ninho, cuidam das crias, defendem a entrada, coletam néctar, pólen, barro, resina e água.</li>
+          <li><strong>Machos:</strong> participam da reprodução.</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h3>Atividades do dia a dia</h3>
+        <ul>
+          <li>Construção de potes de mel e pólen.</li>
+          <li>Produção e manutenção dos discos de cria.</li>
+          <li>Vedação do ninho com cerume e própolis.</li>
+          <li>Busca por alimento e materiais na natureza.</li>
+          <li>Controle de temperatura e proteção da colônia.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="especies">
+    <h2>Espécies conhecidas</h2>
+    <p class="subtitulo">Existem muitas espécies de abelhas sem ferrão. Algumas são mais populares entre criadores por serem resistentes, produtivas ou mais fáceis de manejar.</p>
+
+    <div class="cards">
+      <div class="card"><div class="card-content"><h3>Jataí</h3><p>Pequena, muito conhecida, dócil e ótima para iniciantes. Costuma produzir pouco mel, mas é bastante resistente.</p></div></div>
+      <div class="card"><div class="card-content"><h3>Mirim</h3><p>Espécie pequena e delicada. Pode ser criada em caixas menores e exige atenção ao manejo e à proteção contra invasores.</p></div></div>
+      <div class="card"><div class="card-content"><h3>Mandaçaia</h3><p>Maior, muito interessante para criação racional. É conhecida pela organização do ninho e pela beleza da colônia.</p></div></div>
+      <div class="card"><div class="card-content"><h3>Tubuna</h3><p>Mais defensiva na entrada, porém muito ativa. Pode ser bastante eficiente na coleta de recursos e na ocupação de caixas.</p></div></div>
+    </div>
+  </section>
+
+  <section id="captura">
+    <h2>Como capturar enxames de forma correta</h2>
+    <p class="subtitulo">A captura deve ser feita com responsabilidade. O ideal é usar <strong>iscas racionais</strong> para atrair enxames em fase de procura por novo ninho, evitando destruição da natureza.</p>
+
+    <div class="two-columns">
+      <div class="box">
+        <h3>Passo a passo básico</h3>
+        <ul>
+          <li>Use garrafa PET, caixa-isca ou isca própria para abelhas sem ferrão.</li>
+          <li>Passe atrativo interno com cuidado, sem exagero.</li>
+          <li>Instale em local protegido de chuva forte e sol excessivo.</li>
+          <li>Prefira locais com flores por perto e pouca perturbação.</li>
+          <li>Observe a entrada para ver movimentação de reconhecimento.</li>
+          <li>Quando o enxame se firmar, transfira com calma para a caixa correta.</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h3>Cuidados importantes</h3>
+        <ul>
+          <li>Não destrua ninhos na mata.</li>
+          <li>Não faça capturas ilegais ou sem conhecer as regras da sua região.</li>
+          <li>Evite abrir a isca toda hora.</li>
+          <li>Proteja a entrada contra formigas e predadores.</li>
+          <li>Faça a transferência somente quando a colônia estiver bem estabelecida.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="cuidados">
+    <h2>Como cuidar das abelhas sem ferrão</h2>
+    <p class="subtitulo">Depois de instalada a colônia, o manejo precisa ser calmo e bem pensado. O objetivo é manter a saúde do enxame e favorecer seu desenvolvimento.</p>
+
+    <div class="cards">
+      <div class="card"><div class="card-content"><h3>Local adequado</h3><p>Deixe a caixa em local ventilado, protegido de chuva direta, vento forte e sol exagerado. Sombra parcial costuma ser uma boa opção.</p></div></div>
+      <div class="card"><div class="card-content"><h3>Alimentação natural</h3><p>Tenha flores próximas e plantas melíferas. Quanto maior a variedade de flores, melhor para o desenvolvimento das abelhas.</p></div></div>
+      <div class="card"><div class="card-content"><h3>Proteção</h3><p>Evite formigas, lagartixas, aranhas e forídeos. Verifique a caixa periodicamente para prevenir problemas antes que se agravem.</p></div></div>
+      <div class="card"><div class="card-content"><h3>Manejo consciente</h3><p>Não abra a caixa sem necessidade. Toda abertura gera estresse e pode atrapalhar a temperatura e a organização da colônia.</p></div></div>
+    </div>
+  </section>
+
+  <section id="galeria">
+    <h2>Galeria de imagens</h2>
+    <p class="subtitulo">Imagens para valorizar o tema e deixar o site mais bonito e informativo.</p>
+
+    <div class="galeria">
+      <img src="OIP (1).webp" alt="Ninho de abelhas sem ferrão" />
+      <img src="baixados.webp" alt="Abelhas em atividade no ninho" />
+      <img src="abelha-sem-ferrao-sp-1068x692.webp" alt="Abelha sem ferrão voando" />
+      <img src="6c1eb5d4-12ff-45c3-b8bf-e183f8ec6ec9.png" alt="Campo de flores para abelhas" />
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <h2>Dúvidas frequentes</h2>
+    <p class="subtitulo">Respostas rápidas para perguntas comuns de quem quer começar.</p>
+
+    <details>
+      <summary>Abelha sem ferrão pica?</summary>
+      <p>Em geral não. Elas possuem ferrão atrofiado, mas podem se defender mordendo ou grudando no cabelo dependendo da espécie.</p>
+    </details>
+
+    <details>
+      <summary>Posso criar em casa?</summary>
+      <p>Sim, muitas espécies podem ser criadas em casa, desde que haja espaço adequado, flores por perto e manejo responsável.</p>
+    </details>
+
+    <details>
+      <summary>Produzem mel?</summary>
+      <p>Sim. Produzem mel, porém normalmente em menor quantidade do que as abelhas com ferrão.</p>
+    </details>
+
+    <details>
+      <summary>Precisa alimentar sempre?</summary>
+      <p>O ideal é priorizar alimentação natural com flores. Alimentação complementar só deve ser usada quando realmente necessária e com cuidado.</p>
+    </details>
+
+    <details>
+      <summary>Qual a melhor espécie para começar?</summary>
+      <p>Muita gente começa com jataí por ser dócil e bastante conhecida, mas a melhor escolha depende da região e da disponibilidade local.</p>
+    </details>
+  </section>
+
+  <footer>
+    <p><strong>Mundo das Abelhas Sem Ferrão</strong></p>
+    <p>Site educativo sobre criação, captura consciente, manejo e importância das abelhas nativas.</p>
+  </footer>
+</body>
+</html>
